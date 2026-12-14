@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fbf8f0">
+<link rel="icon" href="data:,"><title>换个条件 · 陈瑶_24 的算法练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#103f3a;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent;font-weight:600;border-radius:12px}button:hover{background:#e6f0e8}button:focus-visible{outline:3px solid #e49243;outline-offset:2px}button:disabled{cursor:default}header,main,footer{width:min(1140px,92%);margin:auto}
+header,footer,.row,.parts,nav,.actions,.brand,.track,.endrow{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding:25px 0;border-bottom:1px solid #dce1d8}.brand{font-size:18px;font-weight:600;gap:10px}
+.mark{display:grid;place-items:center;background:#103f3a;color:#fff8ed;line-height:1;border-radius:12px;width:40px;height:40px;font-size:32px;font-family:Arial;font-weight:bold}
+.small,small{font-size:14px;color:#58716b}.logo{font-size:15px;color:#007857}.line{height:7px;width:90px;background:#dce8df;border-radius:20px;overflow:hidden}.line b{display:block;height:100%;background:#007964}.track{font-size:14px;font-weight:600;gap:10px}.right{display:flex;align-items:center;gap:18px}
+nav{justify-content:start;gap:8px}nav button{font-size:15px;padding:8px 14px;background:#fdfdf6;border:1px solid #d7ded5}button.active,button.main{background:#103f3a;color:white;border-color:#103f3a}button.main:hover{background:#006e5c}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:34px 0 24px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.9vw,47px);line-height:1.22;letter-spacing:-1px}h2{font-size:clamp(22px,2vw,33px);line-height:1.43;margin:15px 0 22px}h3{font-size:19px;margin:2px 0 6px}.hero small{display:block;color:#007b60;letter-spacing:1px;font-weight:600;margin-bottom:6px}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}.box{background:#fffeFA;padding:30px;border:1px solid #d8e0d7;border-radius:26px}
+.graph{background-color:#e5f1e8;background-image:radial-gradient(#adc9b987 .8px,transparent .8px);background-size:18px 18px;border-color:#d2e5d7}
+.badge{color:#006c54;background:#daf2df;padding:4px 12px;font-size:14px;font-weight:600;border-radius:20px}
+svg{width:100%;display:block;max-height:346px;overflow:visible}
+svg text{font:bold 21px Menlo,monospace;text-anchor:middle;dominant-baseline:central;fill:#123e37}
+svg circle{fill:#fbfdf8;stroke:#6da897;stroke-width:2}
+svg .paint circle{stroke:#0c6150;fill:#086955}
+svg .paint text{fill:white}
+svg .paint .rank{fill:#bf501e;stroke:white;stroke-width:1.5}
+svg .paint text.n{font:600 12px Arial}
+svg line{stroke:#7da999;stroke-width:2.4}
+.under{min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fffc;border:1px solid #c4ddcf;border-radius:16px;font-size:15px;text-align:center;padding:7px 12px}
+.under button{color:#fff;font-size:13px;background:#006c55;padding:5px 11px}
+.parts{gap:5px}.parts i{width:24px;height:6px;background:#dce4dd;border-radius:7px}.parts .active{background:#007a62}
+.ops{display:grid;gap:10px}.ops button,.mistake{padding:13px 17px;border:1px solid #d7e0d8;background:#fffefa;display:flex;align-items:center;gap:16px;text-align:left;font-size:18px}
+.ops button:not(:disabled):hover,.mistake:hover{background:#f0f6ec;border-color:#00866d}.ops .letter{font:600 15px Menlo;background:#f1f3ec;border-radius:8px;padding:4px 10px;color:#5b756b}
+.ops .good{background:#d8f3e1;border-color:#078866}.ops .bad{background:#fff0df;border-color:#dd875a;color:#a4431f}.ops em{font-size:13px;margin-left:auto;font-style:normal}
+.info{font-size:15px;color:#58716b;padding-top:18px}.why{margin-top:18px;background:#eff5eb;border-radius:14px;padding:16px}.why p{margin-bottom:7px}.why strong{color:#00674e}
+.ask{font-size:15px;margin:13px 0;color:#4d6258}.ask span{color:#aa491a;font-weight:bold}.main{padding:12px 20px;font-size:16px}.actions button.main{flex:1}.actions button{padding:13px}
+#report,#book{max-width:750px;margin:26px auto}.mistake{display:flex;width:100%;font-size:16px;margin:10px 0;justify-content:space-between}.mistake span{min-width:58px;color:#a4431f;font-size:14px}.mistake .ok{color:#007959}
+#aside{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:21px;font-size:15px;color:#54736a}#aside button{font-size:15px;color:#006f59;background:#e4eee5;padding:9px 14px}
+footer{margin:34px auto 0;border-top:1px solid #dde3da;padding:21px 0;font-size:13px;color:#61776e;flex-wrap:wrap}footer button{padding:6px;color:#54695f}.reset{padding:8px 12px;border:1px solid #d6ded3}
+#entry{font-weight:600;letter-spacing:0;color:#277461}#round{font-size:14px;color:#556d61}#errors{font-size:14px;color:#006859;padding:7px 12px;background:#e5efe6}*[hidden]{display:none!important}
+@media(max-width:860px){header,main,footer{width:min(94%,620px)}.layout{grid-template-columns:minmax(0,1fr);gap:14px}.hero{margin:19px 0 16px;gap:16px}.hero small{font-size:13px}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}nav button{padding:6px;font-size:14px}.box{padding:18px;border-radius:20px}header{padding:16px 0}.right{gap:9px}.line{display:none}svg{max-height:248px}#aside{margin-top:12px}.ops button{padding:10px 12px}.under{min-height:38px;font-size:14px}.graph{padding:14px 17px}.brand{font-size:16px}.logo{font-size:13px}.mark{width:34px;height:34px}h2{font-size:22px;margin:8px 0 14px}.actions{gap:8px}.actions button{font-size:15px;padding:10px}footer{margin-top:17px}.small,small{font-size:13px}}
+@media(max-width:500px){header,main,footer{width:92%}.brand{gap:7px;font-size:15px}.track{font-size:13px}.logo{display:none}h1{font-size:26px}.hero{margin:14px 0;gap:12px}.graph{padding:12px 14px}svg{max-height:186px}.ops{grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:7px}.ops button{padding:12px 5px;justify-content:center;flex-wrap:wrap;gap:6px;font-size:16px}.ops button.long{grid-column:1/-1;justify-content:flex-start;padding-left:13px}.ops .letter{font-size:12px;padding:4px 7px}.ops em{font-size:12px;margin:0}.ops button:not(.long) em{width:100%;text-align:center}.badge{font-size:13px}#entry{font-size:13px}.info{font-size:13px;padding-top:11px}.why{padding:12px;font-size:15px}.mistake{padding:13px;font-size:15px}.ask{font-size:14px}.actions{flex-wrap:wrap}#errors{font-size:13px;padding:7px 9px}.hero small{margin-bottom:3px}#aside{font-size:13px}#aside button{font-size:13px;padding:7px 10px}}
+dialog{padding:22px;width:min(520px,94%);max-height:90dvh;border-radius:22px;border:1px solid #cfdfd6;background:#fffefa;color:#113e3a}dialog::backdrop{background:#103e3a91}dialog label{display:block;padding:10px 0;cursor:pointer;border-bottom:1px solid #e0e7e1}dialog input{accent-color:#007a62;margin-right:10px}#clock{font:600 32px Menlo,monospace}dialog summary{cursor:pointer;font-weight:600;color:#006d59}dialog #reveal{margin-top:15px}#sample{padding:10px 0}#speak{color:#006d59;padding:12px 0;text-align:left}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark">×</span>陈瑶_24 <span class="logo"> /　换个条件</span></div><div class="right"><div class="track"><span id="mastered">0 / 12</span><div class="line"><b id="progress"></b></div></div><button id="errors">错题本</button></div></header>
+<main><div class="hero"><div><small id="head"></small><h1 id="name"></h1></div><nav id="nav" aria-label="选择视频期号"></nav></div>
+<div id="learn" class="layout">
+<div class="box graph"><div class="row"><span id="entry"></span><span id="round"></span></div><svg viewBox="0 0 400 230" id="fig" role="img" aria-label="二叉树"></svg><div class="under" id="tip"></div></div>
+<div class="box"><div class="row"><span id="badge" class="badge"></span><div id="parts" class="parts"></div></div><h2 id="question"></h2><div class="ops" id="choices"></div><div id="feedback" aria-live="polite"></div><div id="actions" class="actions"></div></div></div>
+<div class="box" id="report" hidden></div><div class="box" id="book" hidden></div>
+<div id="aside"></div></main><footer><span id="privacy">练习进度仅存本机，无需注册。</span><button id="clear" class="reset">清空进度</button></footer>
+<dialog id="trainer" aria-labelledby="interviewTitle">
+<div class="row"><span class="badge">面试练习 · 免费样章</span><button class="reset" id="close">关闭</button></div>
+<h2 id="interviewTitle">给你 30 秒，讲给面试官听。</h2>
+<p id="interviewQ"></p>
+<div class="row" style="margin:15px 0"><strong id="clock">00:30</strong><button class="main" id="start">开始计时</button></div>
+<p class="small">直接说出来就好。不会录音，也不用上传回答。</p>
+<button class="reset" id="reveal">讲完了，核对要点</button>
+<div id="rubric" hidden><p style="margin:12px 0 6px">勾选你刚才确实讲到的内容。</p><div id="points"></div><div id="verdict" class="why" aria-live="polite"></div><details style="margin:13px 0"><summary>看一版参考回答</summary><p id="sample"></p></details><button id="retrySpeech" class="main">再讲一遍</button></div>
+</dialog>
+
+<script>
+const courses=[{"num":44,"lc":230,"name":"二叉搜索树中第 K 小的元素","heading":"第 K 小，在哪一步计数？","rule":"走到最左边，弹出节点时再计数。","bridge":"如果整棵树连搜索树都算不上，还能这么数吗？","next":43,"cases":[{"q":"第 3 小的数是多少？","ops":["3","4","5"],"ans":1,"why":"先到 2，再回到 3，然后去 4。第三个访问的是 4。","ask":"根先入栈，为什么不能先计数？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":0},{"i":1,"x":26,"y":49,"n":3,"order":2},{"i":2,"x":74,"y":49,"n":8,"order":0},{"i":3,"x":14,"y":82,"n":2,"order":1},{"i":4,"x":38,"y":82,"n":4,"order":3},{"i":5,"x":62,"y":82,"n":7,"order":0},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":4,"x":26,"y":49,"dx":12,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[2,3,4]},{"q":"同一棵树，改找第 4 小呢？","ops":["4","7","5"],"ans":2,"why":"完整走完左子树的 2、3、4，才轮到根节点 5。","ask":"左边有 3 个节点，根排第几？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":4},{"i":1,"x":26,"y":49,"n":3,"order":2},{"i":2,"x":74,"y":49,"n":8,"order":0},{"i":3,"x":14,"y":82,"n":2,"order":1},{"i":4,"x":38,"y":82,"n":4,"order":3},{"i":5,"x":62,"y":82,"n":7,"order":0},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":4,"x":26,"y":49,"dx":12,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[2,3,4,5]},{"q":"删掉 4，重新找第 3 小。","ops":["5","3","7"],"ans":0,"why":"左边只剩 2、3。第三次弹栈就轮到根节点 5。","ask":"删掉一个比根小的值，根的名次怎样变？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":3},{"i":1,"x":26,"y":49,"n":3,"order":2},{"i":2,"x":74,"y":49,"n":8,"order":0},{"i":3,"x":14,"y":82,"n":2,"order":1},{"i":5,"x":62,"y":82,"n":7,"order":0},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[2,3,5]}]},{"num":43,"lc":98,"name":"验证二叉搜索树","heading":"只看父子，能找到错误吗？","rule":"每个节点都要满足从祖先传下来的开区间。","bridge":"换成按层读树，一层在哪里结束？","next":41,"cases":[{"q":"这棵树符合严格的二叉搜索树规则吗？","ops":["符合","不符合"],"ans":1,"why":"4 小于父节点 8，但它在 5 的右子树里，必须大于 5。","ask":"为什么只看 8 和 4 会漏判？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":1},{"i":1,"x":26,"y":49,"n":3,"order":0},{"i":2,"x":74,"y":49,"n":8,"order":2},{"i":5,"x":62,"y":82,"n":4,"order":3},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[5,8,4]},{"q":"把 4 改成 6，这次呢？","ops":["符合","不符合"],"ans":0,"why":"6 落在 5 和 8 之间，同时满足两个祖先的限制。","ask":"6 必须同时比谁大、比谁小？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":1},{"i":1,"x":26,"y":49,"n":3,"order":0},{"i":2,"x":74,"y":49,"n":8,"order":2},{"i":5,"x":62,"y":82,"n":6,"order":3},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[5,8,6]},{"q":"把 6 改成 5，等于根可以吗？","ops":["可以","不可以"],"ans":1,"why":"右子树里必须严格大于 5。等于下界也不合法。","ask":"什么时候应该用小于等于号判失败？","nodes":[{"i":0,"x":50,"y":16,"n":5,"order":1},{"i":1,"x":26,"y":49,"n":3,"order":0},{"i":2,"x":74,"y":49,"n":8,"order":2},{"i":5,"x":62,"y":82,"n":5,"order":3},{"i":6,"x":86,"y":82,"n":9,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":5,"x":74,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[5,8,5]}]},{"num":41,"lc":102,"name":"二叉树的层序遍历","heading":"一轮到底取几个节点？","rule":"开始这一层时记下队列长度，刚入队的孩子留给下一轮。","bridge":"只想知道树有多深，还要存每一层吗？","next":37,"cases":[{"q":"从根算第 1 层，第 2 层读到什么？","ops":["2、3","2、3、4","4、7"],"ans":0,"why":"这一轮开始队列里只有 2 和 3。刚放进去的 4、7 要等下一轮。","ask":"队列不断加人，为什么先记住长度？","nodes":[{"i":0,"x":50,"y":16,"n":1,"order":0},{"i":1,"x":26,"y":49,"n":2,"order":1},{"i":2,"x":74,"y":49,"n":3,"order":2},{"i":3,"x":14,"y":82,"n":4,"order":0},{"i":6,"x":86,"y":82,"n":7,"order":0}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[2,3]},{"q":"第 3 层按从左到右怎么读？","ops":["7、4","4、7","3、4、7"],"ans":1,"why":"先处理 2 的孩子 4，再处理 3 的孩子 7。空位置直接跳过。","ask":"每个节点都先放左孩子，会得到什么顺序？","nodes":[{"i":0,"x":50,"y":16,"n":1,"order":0},{"i":1,"x":26,"y":49,"n":2,"order":0},{"i":2,"x":74,"y":49,"n":3,"order":0},{"i":3,"x":14,"y":82,"n":4,"order":1},{"i":6,"x":86,"y":82,"n":7,"order":2}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[4,7]},{"q":"再加一个 5，第 3 层变成什么？","ops":["4、7","4、7、5","4、5、7"],"ans":2,"why":"2 先把 4、5 放在队尾，3 再放入 7，所以 5 排在 7 前面。","ask":"为什么 5 没有跑到 7 的后面？","nodes":[{"i":0,"x":50,"y":16,"n":1,"order":0},{"i":1,"x":26,"y":49,"n":2,"order":0},{"i":2,"x":74,"y":49,"n":3,"order":0},{"i":3,"x":14,"y":82,"n":4,"order":1},{"i":4,"x":38,"y":82,"n":5,"order":2},{"i":6,"x":86,"y":82,"n":7,"order":3}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":3,"x":26,"y":49,"dx":-12,"dy":33},{"i":4,"x":26,"y":49,"dx":12,"dy":33},{"i":6,"x":74,"y":49,"dx":12,"dy":33}],"path":[4,5,7]}]},{"num":37,"lc":104,"name":"二叉树的最大深度","heading":"深度要数节点还是边？","rule":"沿最长的根到叶路径数节点。按层走时，每结束一轮就加一。","bridge":"树里的数换个顺序，怎么找第 K 小？","next":44,"cases":[{"q":"这棵树的最大深度是多少？","ops":["2","3","4"],"ans":1,"why":"从 6 到 2 再到 4，经过 3 个节点、2 条边。这里按节点数。","ask":"根节点为什么也算一层？","nodes":[{"i":0,"x":50,"y":16,"n":6,"order":1},{"i":1,"x":26,"y":49,"n":2,"order":2},{"i":2,"x":74,"y":49,"n":8,"order":0},{"i":4,"x":38,"y":82,"n":4,"order":3}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33},{"i":4,"x":26,"y":49,"dx":12,"dy":33}],"path":[6,2,4]},{"q":"去掉节点 4，深度会变成多少？","ops":["1","3","2"],"ans":2,"why":"最深的路径只剩两层。两个孩子在同一层，不会各加一次。","ask":"节点数少一个，深度一定少一吗？","nodes":[{"i":0,"x":50,"y":16,"n":6,"order":1},{"i":1,"x":26,"y":49,"n":2,"order":0},{"i":2,"x":74,"y":49,"n":8,"order":2}],"edges":[{"i":1,"x":50,"y":16,"dx":-24,"dy":33},{"i":2,"x":50,"y":16,"dx":24,"dy":33}],"path":[6,8]},{"q":"只有根节点时呢？","ops":["1","0","2"],"ans":0,"why":"根自己就是叶子，路径有一个节点。只有空树的深度才是零。","ask":"怎样用单节点和空树检查边界？","nodes":[{"i":0,"x":50,"y":16,"n":6,"order":1}],"edges":[],"path":[6]}]}],el=id=>document.getElementById(id),stateKey='hot100.variant.1',params=new URLSearchParams(location.search);
+const btn=(txt,click,cl='')=>{const x=document.createElement('button');x.textContent=txt;x.onclick=click;x.className=cl;return x},text=(tag,s,cl='')=>{let x=document.createElement(tag);x.textContent=s;x.className=cl;return x};
+let current=courses.find(x=>String(x.num)===(location.hash.slice(1)||params.get('ep')))||courses[0],step=0,picked=-1,progress={},mode='learn',paint=0;
+const clearHint=()=>el('privacy').textContent='当前浏览器不支持保存，关闭本页后练习进度可能丢失。'
+try{let saved=JSON.parse(localStorage.getItem(stateKey)||'{}');for(let c of courses)for(let j=0;j<3;j++){let key=c.num+'-'+j;if(typeof saved[key]==='boolean')progress[key]=saved[key]}}catch{clearHint()}
+const missed=()=>Object.keys(progress).filter(k=>!progress[k]);
+function go(num,idx=0){current=courses.find(c=>c.num===+num)||courses[0];step=idx;mode='learn';picked=-1;paint=0;try{history.replaceState(null,'','#'+current.num)}catch{}render();scrollTo(0,0)}
+function choose(index){if(picked>=0)return;picked=index;let q=current.cases[step];progress[current.num+'-'+step]=q.ans===picked;try{localStorage.setItem(stateKey,JSON.stringify(progress))}catch{clearHint()}paint=q.path.length;render();if(innerWidth<861)el('actions').scrollIntoView({block:'nearest'})}
+function picture(){
+ const q=current.cases[step],svg=el('fig'),ns='http://www.w3.org/2000/svg';
+ const add=(tag,attrs,s,parent=svg)=>{let o=document.createElementNS(ns,tag);for(let k in attrs)o.setAttribute(k,attrs[k]);if(s!=null)o.textContent=s;parent.append(o);return o};svg.replaceChildren();
+ svg.setAttribute('aria-label',q.nodes.map(v=>v.i===0?'根节点 '+v.n:'位置 '+v.i+' 是 '+q.nodes.find(z=>z.i===Math.floor((v.i-1)/2)).n+' 的'+(v.i%2?'左':'右')+'孩子 '+v.n).join('，'));
+ q.edges.forEach(e=>add('line',{x1:e.x*4,y1:e.y*2.3,x2:(e.x+e.dx)*4,y2:(e.y+e.dy)*2.3}));
+ for(let v of q.nodes){let yes=v.order&&v.order<=paint;let g=add('g',{transform:'translate('+(v.x*4)+' '+(v.y*2.3)+')',class:yes?'paint':''});add('circle',{r:24},null,g);add('text',{y:-1},v.n,g);if(yes){add('circle',{class:'rank',cx:20,cy:-17,r:11},null,g);add('text',{class:'n',x:20,y:-17},v.order,g)}}
+ let tip=el('tip');tip.replaceChildren();
+ if(picked<0)tip.textContent=({44:'左子树 → 根 → 右子树',43:'左边要更小，右边要更大',41:'一层一层，从左到右',37:'从根出发，沿着最长的路走'})[current.num];
+ else{tip.append(text('span',({44:'访问',43:'祖先约束',41:'本层',37:'一条最长路'})[current.num]+'　'+q.path.slice(0,paint).join(' → ')),btn(paint===q.path.length?'逐步看':'下一步',()=>{paint=paint===q.path.length?1:paint+1;picture()}))}
+}
+function render(){
+ const c=current,q=c.cases[step],done=picked>=0;
+ const correct=Object.values(progress).filter(Boolean).length;
+ el('mastered').textContent='已答对 '+correct+' / 12';el('progress').style.width=(correct*100/12)+'%';el('errors').textContent=mode==='book'?'回到练习':'错题本 '+missed().length;
+ el('head').textContent='HOT100　/　第 '+c.num+' 期　·　力扣 '+c.lc;el('name').textContent=c.name;
+ el('nav').replaceChildren(...courses.map(t=>btn(t.num+' 期',()=>go(t.num),t===c?'active':'')));
+ for(let id of ['learn','book','report'])el(id).hidden=mode!==id;
+ el('aside').replaceChildren();
+ if(mode==='book'){
+ let box=el('book');box.replaceChildren(text('h2',missed().length?'再走一遍上次答错的题':'暂时没有错题'));
+ for(let id of missed()){let [n,j]=id.split('-').map(Number),t=courses.find(x=>x.num===n);box.append(btn(n+' 期　'+t.cases[j].q+' →',()=>go(n,j),'mistake'))}
+ box.append(btn('继续本期',()=>go(c.num,step),'main'));return}
+ if(mode==='report'){
+ let box=el('report');let n=c.cases.filter((_,i)=>progress[c.num+'-'+i]===true).length;
+ box.replaceChildren(text('div','第 '+c.num+' 期 · 本机记录','small'),text('h2','这一期，答对 '+n+' / 3'),text('p',c.rule,'why'));
+ c.cases.forEach((q,i)=>{let v=progress[c.num+'-'+i];let b=btn(q.q,()=>go(c.num,i),'mistake');b.append(text('span',v?'已答对':v===false?'再练习':'待完成',v?'ok':''));box.append(b)});
+ box.append(btn('练一次 30 秒面试讲题',startLesson,'reset'),text('p',c.bridge,'ask'),btn('接着练第 '+c.next+' 期 →',()=>go(c.next),'main'));return}
+ el('entry').textContent=c.heading;el('round').textContent=(step+1)+' / 3';
+ el('parts').replaceChildren(...[0,1,2].map(k=>text('i','',k<=step?'active':'')));el('badge').textContent=['先猜一步','换个条件','再试一题'][step];el('question').textContent=q.q;
+ el('choices').replaceChildren(...q.ops.map((x,j)=>{let b=btn('',()=>choose(j),x.length>3?'long':'');b.append(text('span','ABC'[j],'letter'),text('span',x));b.disabled=done;
+ if(done&&j===q.ans){b.classList.add('good');b.append(text('em','正确答案'))}else if(j===picked){b.classList.add('bad');b.append(text('em','你的选择'))}return b}));
+ const f=el('feedback'),actions=el('actions');f.replaceChildren();actions.replaceChildren();picture();
+ if(done){let why=text('div','','why');why.append(text('strong',picked===q.ans?'答对了':'看图再走一步'),text('p',q.why));
+ let ask=text('div','','ask');ask.append(text('span','面试追问　'),text('b',q.ask));f.append(why,ask);const speechBtn=btn('试讲 30 秒，核对 3 个要点 →',startLesson);speechBtn.id='speak';f.append(speechBtn);
+ if(picked!==q.ans)actions.append(btn('再试一次',()=>go(c.num,step)));
+ actions.append(btn(step<2?'换个条件再试 →':'查看本期结果 →',()=>{if(step<2)go(c.num,step+1);else{mode='report';render();scrollTo(0,0)}},'main'));
+ el('aside').append(text('span','记住这一句'),text('b',c.rule));
+ }else{f.append(text('p','选一个答案，就能逐步看图推演。','info'));el('aside').append(text('span','本期共 3 问，做完可回看错题。'))}
+}
+el('errors').onclick=()=>{mode=mode==='book'?'learn':'book';render();scrollTo(0,0)};
+el('clear').onclick=()=>{if(confirm('仅清除这 12 道题在本机的记录？')){progress={};try{localStorage.removeItem(stateKey)}catch{}go(current.num)}};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));render();
+const speech={
+44:['用显式栈找第 K 小，为什么在弹栈时数？如果只需要第 K 个，能提前停吗？',[
+ ['说明顺序','二叉搜索树按左、根、右访问，值递增。'],
+ ['指出计数时机','弹栈时，左边更小的节点都已经访问过。'],
+ ['说出停止条件','每弹一个节点就把 K 减一，到零就返回当前值。']
+],'搜索树左边更小，右边更大，中序访问就是从小到大读。我先沿左边入栈，等左边处理完再弹出当前节点，这时才确定它的名次。每弹一次就把 K 减一，减到零直接返回，不必走完剩下的节点。'],
+43:['如何判断一棵树是不是严格的二叉搜索树？为什么只看父子不够？',[
+ ['举出反例','根 5 的右孩子是 8，8 的左孩子 4 小于根，违反祖先约束。'],
+ ['描述边界','给每个节点传入必须满足的开区间，左右子树各收紧一端。'],
+ ['解释相等时的处理','等于任何一侧边界也不合法。']
+],'只比父子会漏掉祖先。比如根是 5，右孩子 8 的左孩子如果是 4，就违背了必须比 5 大的条件。我给每个节点带一对上下界，去左边收紧上界，去右边收紧下界。节点值必须严格落在两者之间。'],
+41:['层序遍历时，如何避免孩子被算到父节点这一层？',[
+ ['说明队列角色','按先入先出的顺序处理，根先入队。'],
+ ['说明每轮边界','循环开始前保存队列长度，这轮只弹出这么多个节点。'],
+ ['交代下一层顺序','按左、右的顺序把非空孩子追加到队尾。']
+],'我先把根放入队列，每轮先记住队列长度，只取出这么多个节点。每取出一个，就按从左到右的顺序把孩子加到队尾。新来的孩子不会被这一轮取出，所以这一轮收集到的刚好是一层。'],
+37:['不用递归，怎样求二叉树最大深度？怎么处理空树？',[
+ ['说清定义','深度是根到最远叶子经过的节点数。'],
+ ['说明层数如何增加','每次处理完当前层的全部节点，深度加一。'],
+ ['补充边界','空树是 0，单节点是 1。']
+],'最大深度数的是根到最远叶子经过的节点数。空树直接返回零。其他时候把根放进队列，每轮先记队列长度，处理完这一批节点，把它们的孩子留给下一轮，深度只加一次。队列清空时就得到了最大深度。']
+};
+const trainer=el('trainer');let ticking;
+function stopTimer(){clearInterval(ticking);ticking=null}
+function startLesson(){
+ stopTimer();el('clock').textContent='00:30';el('start').textContent='开始计时';el('reveal').hidden=false;el('rubric').hidden=true;
+ let [q,p,s]=speech[current.num];el('interviewQ').textContent=q;el('sample').textContent=s;trainer.querySelector('details').open=false;
+ const update=()=>{const bits=[...el('points').querySelectorAll('input')].map(x=>x.checked);const k=bits.indexOf(false);el('verdict').textContent=bits.filter(Boolean).length+' / 3　'+(k<0?'要点齐了。再用一个更小的例子解释一遍。':'再讲一次，先补这一点。'+p[k][1])};
+ el('points').replaceChildren(...p.map(([name,point])=>{const label=text('label',''),c=document.createElement('input');c.type='checkbox';c.onchange=update;label.append(c,text('strong',name),text('div',point,'small'));return label}));update();
+ if(!trainer.open)trainer.showModal();trainer.scrollTop=0
+}
+el('start').onclick=()=>{stopTimer();let end=Date.now()+30000;el('clock').textContent='00:30';el('start').textContent='重置计时';ticking=setInterval(()=>{const sec=Math.max(0,Math.ceil((end-Date.now())/1000));el('clock').textContent='00:'+String(sec).padStart(2,'0');if(!sec){stopTimer();el('start').textContent='再计 30 秒'}},200)};
+el('reveal').onclick=()=>{stopTimer();el('rubric').hidden=false;el('reveal').hidden=true;el('points').scrollIntoView({block:'nearest'})};
+el('close').onclick=()=>trainer.close();trainer.onclose=stopTimer;el('retrySpeech').onclick=startLesson;
+
+</script></body></html>
